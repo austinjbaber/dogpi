@@ -142,9 +142,15 @@ Events are stored locally in `dog_log.json`:
 }
 ```
 
+## Local backend
+
+The [Laravel setup guide](backend/README.md) covers installing dependencies,
+creating the local SQLite database, and running the backend tests. The Pi
+application still runs independently and stores its events in `dog_log.json`.
+
 ## Tests
 
-Run the complete suite from the project directory:
+Run the Python suite from the project directory:
 
 ```bash
 python3 -m pytest -q
@@ -163,6 +169,7 @@ dogpi/
 ├── inputs.py                  Button callbacks, state transitions
 ├── screens.py                 UI state, view models, and OLED rendering
 ├── state.py                   Atomic event persistence and lookup helpers
+├── backend/                   Laravel application with local SQLite storage
 ├── helpers/                   Time, direction, and numeric helpers
 ├── idle/                      Idle renderer, animated backgrounds
 ├── services/
