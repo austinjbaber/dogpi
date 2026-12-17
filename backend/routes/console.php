@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 
 Artisan::command('dogpi:setup', function (): int {
     if (config('database.default') !== 'sqlite' || config('database.connections.sqlite.url')) {
@@ -22,5 +23,8 @@ Artisan::command('dogpi:setup', function (): int {
         touch($database);
     }
 
-    return $this->call('migrate');
+    $version = DB::scalar('select sqlite_version()');
+    $this->info("SQLite {$version} is ready.");
+
+    return 0;
 })->purpose('Prepare the local DogPi key and SQLite database');

@@ -169,7 +169,7 @@ dogpi/
 ├── inputs.py                  Button callbacks, state transitions
 ├── screens.py                 UI state, view models, and OLED rendering
 ├── state.py                   Atomic event persistence and lookup helpers
-├── backend/                   Laravel application and SQLite migrations
+├── backend/                   Laravel application with local SQLite storage
 ├── helpers/                   Time, direction, and numeric helpers
 ├── idle/                      Idle renderer, animated backgrounds
 ├── services/
